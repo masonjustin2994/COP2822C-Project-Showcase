@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Examples Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #111827;
+      color: #f9fafb;
+    }
+    select, a {
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    select {
+      background: #1f2937;
+      color: #ffffff;
+      border: 1px solid #374151;
+    }
+    a {
+      color: #93c5fd;
+      text-decoration: none;
+      margin-left: auto;
+    }
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <label for="project-select">Example:</label>
+    <select id="project-select">
+      <option value="./projects/landing-page/index.html">Landing Page</option>
+      <option value="./projects/pricing-table/index.html">Pricing Table</option>
+      <option value="./projects/dashboard/index.html">Dashboard</option>
+    </select>
+    <a id="open-direct" href="./projects/landing-page/index.html" target="_blank" rel="noopener">
+      Open full tab
+    </a>
+  </header>
+
+  <iframe id="preview-frame" src="./projects/landing-page/index.html" title="Project Preview"></iframe>
+
+  <script>
+    const select = document.getElementById("project-select");
+    const frame = document.getElementById("preview-frame");
+    const directLink = document.getElementById("open-direct");
+
+    function updateProject() {
+      const url = select.value;
+      frame.src = url;
+      directLink.href = url;
+    }
+
+    select.addEventListener("change", updateProject);
+  </script>
+</body>
+</html>
